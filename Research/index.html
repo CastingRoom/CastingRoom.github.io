@@ -1,1 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Research | Chenguang Wang</title>
+  <style>
+    :root {
+      --text: #222;
+      --muted: #666;
+      --link: #2a6496;
+      --line: #e5e5e5;
+      --bg: #fafafa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
+                   Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.75;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
+    /* ===== 顶部导航栏（与主页一致） ===== */
+    .masthead { background: #fff; border-bottom: 1px solid var(--line); }
+    .masthead__inner {
+      max-width: 1000px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px;
+    }
+    .site-title { font-size: 1.2rem; font-weight: 700; color: #333; }
+    .nav a { margin-left: 18px; font-size: .95rem; color: #555; }
+    .nav a.active, .nav a:hover { color: var(--link); text-decoration: none; }
+
+    /* ===== 主体：左侧边栏 + 右侧正文 ===== */
+    .container {
+      max-width: 1000px; margin: 0 auto; padding: 28px 24px;
+      display: flex; gap: 36px;
+    }
+    .sidebar { width: 250px; flex-shrink: 0; }
+    .avatar {
+      width: 180px; height: 180px; border-radius: 50%; object-fit: cover;
+      display: block; margin: 0 auto 12px; background: #eee;
+    }
+    .sidebar h3 { text-align: center; margin-bottom: 14px; font-size: 1.1rem; }
+    .sidebar ul { list-style: none; }
+    .sidebar li { margin: 8px 0; font-size: .93rem; }
+
+    .content { flex: 1; min-width: 0; }
+    .content h1 { font-size: 1.7rem; margin-bottom: 18px; }
+    .content h2 {
+      font-size: 1.15rem; margin: 24px 0 8px;
+      border-bottom: 1px solid #eee; padding-bottom: 4px;
+    }
+
+    /* ===== 论文条目 ===== */
+    .pub-item { margin: 0 0 24px; }
+    .pub-authors { color: #333; }
+    .pub-title { font-weight: 600; }
+    .pub-venue { color: var(--muted); font-style: italic; }
+    .pub-links { margin-top: 4px; font-size: .88rem; }
+    .pub-links a { margin-right: 12px; }
+    .pub-item details { margin-top: 6px; font-size: .85rem; color: #555; }
+    .pub-item pre { margin-top: 4px; white-space: pre-wrap; font-family: Consolas, monospace; }
+
+    .footer {
+      max-width: 1000px; margin: 0 auto; padding: 18px 24px 32px;
+      color: #888; font-size: .85rem;
+    }
+
+    @media (max-width: 760px) {
+      .container { flex-direction: column; }
+      .sidebar { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部导航：注意子页面回主页用 ../ -->
+  <header class="masthead">
+    <div class="masthead__inner">
+      <a class="site-title" href="../index.html">Chenguang Wang</a>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="../Research/index.html" class="active">Research</a>
+        <a href="../talks/index.html">Talks</a>
+        <a href="../teaching/index.html">Teaching</a>
+        <a href="../cv/index.html">CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- 左侧边栏（与主页一致） -->
+    <aside class="sidebar">
+      <img class="avatar" src="../images/profile.png" alt="Chenguang Wang">
+      <h3>Chenguang Wang</h3>
+      <ul>
+        <li>✉️ <a href="mailto:you@example.com">you@example.com</a></li>
+        <li>🎓 <a href="#">Google Scholar</a></li>
+        <li>📄 <a href="#">arXiv</a></li>
+        <li>🆔 <a href="#">ORCID</a></li>
+        <li>💻 <a href="https://github.com/你的用户名">GitHub</a></li>
+      </ul>
+    </aside>
+
+    <!-- 右侧正文：论文列表 -->
+    <main class="content">
+      <h1>Research</h1>
+
+      <!-- ===== 分组一：期刊论文 ===== -->
+      <h2>Refereed Journal Papers</h2>
+
+      <div class="pub-item">
+        <div class="pub-authors">A. Zhang, <strong>Chenguang Wang</strong>, and B. Li</div>
+        <div class="pub-title"><a href="#">Title of the first journal paper</a></div>
+        <div class="pub-venue">Journal Name, 2025</div>
+        <div class="pub-links">
+          <a href="../files/paper1.pdf">PDF</a>
+          <a href="#">arXiv</a>
+          <a href="#">DOI</a>
+          <a href="#">Code</a>
+        </div>
+        <details>
+          <summary>BibTeX</summary>
+          <pre>@article{wang2025paper1,
+  title   = {Title of the first journal paper},
+  author  = {Zhang, A. and Wang, Chenguang and Li, B.},
+  journal = {Journal Name},
+  year    = {2025}
+}</pre>
+        </details>
+      </div>
+
+      <!-- 复制上面这一整块 div.pub-item，即可新增一篇期刊论文 -->
+
+      <!-- ===== 分组二：会议论文 ===== -->
+      <h2>Conference Papers</h2>
+
+      <div class="pub-item">
+        <div class="pub-authors"><strong>Chenguang Wang</strong> and D. Li</div>
+        <div class="pub-title"><a href="#">Title of the conference paper</a></div>
+        <div class="pub-venue">Proceedings of the XX Conference, 2024</div>
+        <div class="pub-links">
+          <a href="../files/paper2.pdf">PDF</a>
+          <a href="#">arXiv</a>
+        </div>
+      </div>
+
+      <!-- ===== 分组三：在研工作 ===== -->
+      <h2>Working Papers</h2>
+
+      <div class="pub-item">
+        <div class="pub-authors"><strong>Chenguang Wang</strong></div>
+        <div class="pub-title">Title of the working paper (under review)</div>
+        <div class="pub-venue">Working paper, 2026</div>
+      </div>
+
+    </main>
+  </div>
+
+  <footer class="footer">Site last updated 2026-12-21</footer>
+
+</body>
+</html>
