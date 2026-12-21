@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- ① 把下面的“你的名字”改成自己的姓名（浏览器标签页显示） -->
+  <title>你的名字</title>
+  <style>
+    :root {
+      --text: #222;
+      --muted: #666;
+      --link: #2a6496;
+      --line: #e5e5e5;
+      --bg: #fafafa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
+                   Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.75;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ===== 顶部导航栏（仿参考站：姓名 + Publications / Talks / Teaching / CV） ===== */
+    .masthead { background: #fff; border-bottom: 1px solid var(--line); }
+    .masthead__inner {
+      max-width: 1000px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px;
+    }
+    .site-title { font-size: 1.2rem; font-weight: 700; color: #333; }
+    .nav a { margin-left: 18px; font-size: .95rem; color: #555; }
+    .nav a.active, .nav a:hover { color: var(--link); text-decoration: none; }
+
+    /* ===== 主体：左侧边栏 + 右侧正文 ===== */
+    .container {
+      max-width: 1000px; margin: 0 auto; padding: 28px 24px;
+      display: flex; gap: 36px;
+    }
+    .sidebar { width: 250px; flex-shrink: 0; }
+    .avatar {
+      width: 180px; height: 180px; border-radius: 50%; object-fit: cover;
+      display: block; margin: 0 auto 12px; background: #eee;
+    }
+    .sidebar h3 { text-align: center; margin-bottom: 14px; font-size: 1.1rem; }
+    .sidebar ul { list-style: none; }
+    .sidebar li { margin: 8px 0; font-size: .93rem; }
+
+    .content { flex: 1; min-width: 0; }
+    .content h1 { font-size: 1.7rem; margin-bottom: 18px; }
+    .content h2 {
+      font-size: 1.15rem; margin: 24px 0 8px;
+      border-bottom: 1px solid #eee; padding-bottom: 4px;
+    }
+    .content p { margin: 8px 0; }
+    .content ul { padding-left: 22px; margin: 8px 0; }
+    .content li { margin: 6px 0; }
+
+    .footer {
+      max-width: 1000px; margin: 0 auto; padding: 18px 24px 32px;
+      color: #888; font-size: .85rem;
+    }
+
+    /* 手机端：边栏自动堆到正文上方 */
+    @media (max-width: 760px) {
+      .container { flex-direction: column; }
+      .sidebar { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部导航 -->
+  <header class="masthead">
+    <div class="masthead__inner">
+      <!-- ② 左侧姓名，点击回到首页 -->
+      <a class="site-title" href="./index.html">你的名字</a>
+      <nav class="nav">
+        <a href="./index.html" class="active">Home</a>
+        <a href="./publications/index.html">Publications</a>
+        <a href="./talks/index.html">Talks</a>
+        <a href="./teaching/index.html">Teaching</a>
+        <a href="./cv/index.html">CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- 左侧边栏：头像 + 姓名 + 联系方式 -->
+    <aside class="sidebar">
+      <!-- ③ 把照片放到仓库的 images 文件夹，命名 profile.png（或改成自己的文件名） -->
+      <img class="avatar" src="./images/profile.png" alt="个人头像">
+      <h3>你的名字</h3>
+      <ul>
+        <li>✉️ <a href="mailto:you@example.com">you@example.com</a></li>
+        <li>🎓 <a href="#">Google Scholar</a></li>
+        <li>📄 <a href="#">arXiv</a></li>
+        <li>🆔 <a href="#">ORCID</a></li>
+        <li>💻 <a href="https://github.com/你的用户名">GitHub</a></li>
+      </ul>
+    </aside>
+
+    <!-- 右侧正文：照着参考站的板块填写 -->
+    <main class="content">
+      <h1>你的名字</h1>
+
+      <h2>Position</h2>
+      <p>我是 XX 大学 XX 专业的讲师 / 博士生，主要从事……（一句话写清职位、单位和研究方向）。</p>
+
+      <h2>Research Interests</h2>
+      <p>我的研究方向是……（写 2–4 句：关注哪些问题、用什么方法、感兴趣的交叉方向）。</p>
+
+      <h2>Education</h2>
+      <ul>
+        <li>Ph.D. in XX，XX 大学，2022。导师：XXX。</li>
+        <li>M.S. in XX，XX 大学，2018。导师：XXX。</li>
+        <li>B.S. in XX，XX 大学，2015。</li>
+      </ul>
+
+      <h2>Honours</h2>
+      <ul>
+        <li>XX 人才计划 / 奖项，2026</li>
+        <li>XX 奖学金，2024</li>
+      </ul>
+    </main>
+  </div>
+
+  <!-- 页脚：更新日期 -->
+  <footer class="footer">Site last updated 2026-12-21</footer>
+
+</body>
+</html>
