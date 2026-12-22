@@ -1,1 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Life | Chenguang Wang</title>
+  <style>
+    :root {
+      --text: #222;
+      --muted: #666;
+      --link: #2a6496;
+      --line: #e5e5e5;
+      --bg: #fafafa;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue",
+                   Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.75;
+    }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
 
+    /* ===== 顶部导航栏（与主页一致） ===== */
+    .masthead { background: #fff; border-bottom: 1px solid var(--line); }
+    .masthead__inner {
+      max-width: 1000px; margin: 0 auto; padding: 14px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px;
+    }
+    .site-title { font-size: 1.2rem; font-weight: 700; color: #333; }
+    .nav a { margin-left: 18px; font-size: .95rem; color: #555; }
+    .nav a.active, .nav a:hover { color: var(--link); text-decoration: none; }
+
+    /* ===== 主体：左侧边栏 + 右侧正文 ===== */
+    .container {
+      max-width: 1000px; margin: 0 auto; padding: 28px 24px;
+      display: flex; gap: 36px;
+    }
+    .sidebar { width: 250px; flex-shrink: 0; }
+    .avatar {
+      width: 180px; height: 180px; border-radius: 50%; object-fit: cover;
+      display: block; margin: 0 auto 12px; background: #eee;
+    }
+    .sidebar h3 { text-align: center; margin-bottom: 14px; font-size: 1.1rem; }
+    .sidebar ul { list-style: none; }
+    .sidebar li { margin: 8px 0; font-size: .93rem; }
+
+    .content { flex: 1; min-width: 0; }
+    .content h1 { font-size: 1.7rem; margin-bottom: 18px; }
+
+    /* ===== 图文合一列表：左缩略图 + 右文字 ===== */
+    .life-list { list-style: none; padding: 0; margin: 12px 0; }
+    .life-item {
+      display: flex; gap: 16px; padding: 18px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .life-item:last-child { border-bottom: none; }
+    .life-thumb { flex-shrink: 0; width: 140px; height: 100px; }
+    .life-thumb img {
+      width: 100%; height: 100%; object-fit: cover;
+      border-radius: 8px; background: #eee; display: block;
+    }
+    .life-body { flex: 1; min-width: 0; }
+    .life-date { color: #888; font-size: .85rem; }
+    .life-title { font-weight: 600; font-size: 1.05rem; margin: 2px 0; }
+    .life-title a { color: var(--text); }
+    .life-title a:hover { color: var(--link); }
+    .life-excerpt { color: #555; font-size: .93rem; }
+
+    .footer {
+      max-width: 1000px; margin: 0 auto; padding: 18px 24px 32px;
+      color: #888; font-size: .85rem;
+    }
+
+    @media (max-width: 760px) {
+      .container { flex-direction: column; }
+      .sidebar { width: 100%; }
+    }
+    @media (max-width: 600px) {
+      .life-item { flex-direction: column; }
+      .life-thumb { width: 100%; height: 180px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 顶部导航：子页面回主页用 ../ -->
+  <header class="masthead">
+    <div class="masthead__inner">
+      <a class="site-title" href="../index.html">Chenguang Wang</a>
+      <nav class="nav">
+        <a href="../index.html">Home</a>
+        <a href="../Research/index.html">Research</a>
+        <a href="../teaching/index.html">Teaching</a>
+        <a href="../cv/index.html">CV</a>
+        <a href="../life/index.html" class="active">Life</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+
+    <!-- 左侧边栏（与主页一致） -->
+    <aside class="sidebar">
+      <img class="avatar" src="../images/profile.png" alt="Chenguang Wang">
+      <h3>Chenguang Wang</h3>
+      <ul>
+        <li>✉️ <a href="mailto:chenguang.wang@hibiuh.edu.cn">chenguang.wang@hibiuh.edu.cn</a></li>
+        <li>🎓 <a href="#">Google Scholar</a></li>
+        <!-- <li>📄 <a href="#">arXiv</a></li> -->
+        <!-- <li>🆔 <a href="#">ORCID</a></li> -->
+        <!-- <li>💻 <a href="https://github.com/你的用户名">GitHub</a></li> -->
+      </ul>
+    </aside>
+
+    <main class="content">
+      <h1>Life</h1>
+
+      <ul class="life-list">
+
+        <!-- 条目 1：带封面图 + 文字，点击进入详情页 -->
+        <li class="life-item">
+          <a class="life-thumb" href="./posts/post-1.html">
+            <img src="../images/life/cover1.jpg" alt="封面图 1">
+          </a>
+          <div class="life-body">
+            <div class="life-date">2026-12-20</div>
+            <div class="life-title"><a href="./posts/post-1.html">分享标题一：周末随拍</a></div>
+            <p class="life-excerpt">一段文字描述这次分享：去了哪里、做了什么、随手拍了哪几张照片，吸引读者点开看详情。</p>
+          </div>
+        </li>
+
+        <!-- 条目 2：带封面图 -->
+        <li class="life-item">
+          <a class="life-thumb" href="./posts/post-2.html">
+            <img src="../images/life/cover2.jpg" alt="封面图 2">
+          </a>
+          <div class="life-body">
+            <div class="life-date">2026-11-18</div>
+            <div class="life-title"><a href="./posts/post-2.html">分享标题二：城市漫步</a></div>
+            <p class="life-excerpt">一段文字摘要：……</p>
+          </div>
+        </li>
+
+        <!-- 条目 3：纯文字分享，无封面图 -->
+        <li class="life-item">
+          <div class="life-body">
+            <div class="life-date">2026-10-02</div>
+            <div class="life-title">纯文字分享：一段随笔</div>
+            <p class="life-excerpt">没有照片时，只保留右侧文字即可；摘要写在这一行。</p>
+          </div>
+        </li>
+
+      </ul>
+    </main>
+  </div>
+
+  <footer class="footer">Site last updated 2026-12-22</footer>
+
+</body>
+</html>
